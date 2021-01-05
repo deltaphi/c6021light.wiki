@@ -1,0 +1,1 @@
+If you want to build the image for the BluePill board from scratch or upload a specific software version, follow these steps.
