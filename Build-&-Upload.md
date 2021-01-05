@@ -30,7 +30,12 @@ If you want to get a specific non-release version of the code or even the latest
 
 ### Downloading a specific Development Version
 
-When you first visit the [Code Page](https://github.com/deltaphi/c6021light), it shows you the contents of the latest commit to the master branch. To download an archive of a specific version (especially specifically this latest development version), first click on the Commit Hash slightly below the green "Code" button. This will take you to a view of the changes made in that specific commit. Next, go to the overview of the project files for this specific commit by clicking the "Browse Files" button (located roughly where the "Code" button was on the previous page). Now click on the green "Code" button and select "Download Zip". Note that this will download a file with a cryptic name to your harddisk, e.g., `c6021light-469f289820df5fd4852d942dc2a3e9cc254723f6.zip`. This cryptig name is the *Git Commit Hash* that uniquely identifies the version of the software you just downloaded to everyone else. If you need help with a non-release version, make sure to have this commit hash available.
+When you first visit the [Code Page](https://github.com/deltaphi/c6021light), it shows you the contents of the latest commit to the master branch. To download an archive of a specific version (especially specifically this latest development version), first click on the Commit Hash slightly below the green "Code" button, shown with the red box in the following image:
+
+![Selecting a commit to download from](images/buildUpload/github_code_download_01.png)
+
+
+This will take you to a view of the changes made in that specific commit as shown in the next image. Next, go to the overview of the project files for this specific commit by clicking the "Browse Files" button (located roughly where the "Code" button was on the previous page, also highlited by the red box in the image below). Now click on the green "Code" button and select "Download Zip". Note that this will download a file with a cryptic name to your harddisk, e.g., `c6021light-469f289820df5fd4852d942dc2a3e9cc254723f6.zip`. This cryptig name is the *Git Commit Hash* that uniquely identifies the version of the software you just downloaded to everyone else. If you need help with a non-release version, make sure to have this commit hash available.
 
 ## Downloading the Source Code using Git
 
@@ -46,11 +51,23 @@ For the purpose of this section, we will assume that you downloaded the ZIP arhi
 
 Next, you need to load the code you just downloaded into the PlatformIO IDE. To this end, start by extracting the downloaded archive to a convenient location on your harddisk, e.g., `C:\Users\<Your User Name>\Documents\PlatformIO\Projects\c6021light-1.4`. Next, you will have to identify the project folder, which is actually a subfolder of the archive you just downloaded. To identify the project folder, go to the folder containing the contents of the extracted archive (in our example this is `C:\Users\<Your User Name>\Documents\PlatformIO\Projects\c6021light-1.4`). The project folder is the folder that contains a file called `platformio.ini`. In our example, this file is located at `C:\Users\<Your User Name>\Documents\PlatformIO\Projects\c6021light-1.4\c6021light\platformio.ini`, so the project folder for Platform IO is **`C:\Users\<Your User Name>\Documents\PlatformIO\Projects\c6021light-1.4\c6021light\`**. Make a note of this path.
 
+![Locating the Project Folder](images/buildUpload/findProjectFolder_01.png)
+
 ## Opening the Project in the PlatformIO IDE.
 
 Next, open the PlatformIO IDE by starting Visual Studio Code. In Visual Studio Code, click on `File` -> `Open Folder`. This will open an "Open File" dialog. Navigate to the project folder you identified in the previous step, i.e., the folder *directly containing* the `platformio.ini` file. Then, click `Open Folder`.
 
-This will open the project and show you the source code. It will not yet download all the software tools needed to compile and upload the software - this happens in the next step.
+![Open the Open Folder Dialog in VS Code](images/buildUpload/platformioide_openFolder_10.png)
+
+
+![Open the Project Folder](images/buildUpload/platformioide_openFolder_20.png)
+
+
+This will open the project and show you the source code. The result should look roughly like the following image:
+
+![Successful upload using serial](images/buildUpload/platformioide_openFolder_30.png)
+
+It will not yet download all the software tools needed to compile and upload the software - this happens in the next step.
 
 ## Compiling the Software
 
@@ -69,6 +86,9 @@ Flash: [======    ]  59.4% (used 38936 bytes from 65536 bytes)
 
 Terminal will be reused by tasks, press any key to close it.
 ```
+
+![Successful compile](images/buildUpload/platformioide_compile_success.png)
+
 
 # Uploading the Software
 
@@ -94,11 +114,22 @@ framework = libopencm3
 ...
 ```
 
+![platformio.ini configured for serial upload](images/buildUpload/platformioide_set_uploadProtocol.png)
+
 Next, you need to correctly set the yellow jumpers on the Bluepill board. The two jumpers are labeled "Boot0" and "Boot1" on the Board. With the USB port facing *away* from you, "Boot0" is the jumper on the right. Both jumpers have settings "0" and "1", again labeled on the board. "0" is when the jumper is set closer to the USB port, "1" is when the jumper is set away from the USB port. Note that other revisions of the BluePill board might swap the order or direction of the jumpers, so make sure to verify these settings against what is printed on the board if you run into problems.
 
-For software upload, only Boot0 is relevant. The setting of "Boot1" can be ignored. To upload software using serial, set Boot0 to the "1" position and press the RESET button on the board. The RESET button in located right next to the Jumpers. Now, start the Upload from the PlatformIO IDE by pressing the Arrow icon in the bottom left of the IDE window.
+For software upload, only Boot0 is relevant. The setting of "Boot1" can be ignored. To upload software using serial, set Boot0 to the "1" position and press the RESET button on the board. The RESET button in located right next to the Jumpers. Now, start the Upload from the PlatformIO IDE by pressing the Arrow icon in the bottom left of the IDE window. For reference, the setting of the Jumpers for Serial Upload is shown in this picture:
 
-The upload process will first check if it needs to recompile the code, then attempt to identify the serial port for the BluePill board and finally upload the compiled software to the BluePill board. After uploading, the new software should start right away. However, note that you still have the Boot0 jumper set to the "1" position. This causes the c6021light to enter flash mode again, once the board is reset. Therefore make sure to reset the jumper to the "0" position and to then press the RESET button on the board once again to start the software.
+![Jumper setting for serial upload](images/buildUpload/bluepill_serialUpload.jpg)
+
+
+The upload process will first check if it needs to recompile the code, then attempt to identify the serial port for the BluePill board and finally upload the compiled software to the BluePill board. When the upload succeeds, the output in the terminal window will look roughly as follows:
+
+![Successful upload using serial](images/buildUpload/platformioide_uploadSerial_success.png)
+
+After uploading, the new software should start right away. However, note that you still have the Boot0 jumper set to the "1" position. This causes the c6021light to enter flash mode again, once the board is reset. Therefore make sure to reset the jumper to the "0" position and to then press the RESET button on the board once again to start the software. For reference, the jumper setting for regular boot is shown in the following image:
+
+![Jumper setting for regular boot](images/buildUpload/bluepill_regularBoot.jpg)
 
 Note that if you were using another Terminal Program, e.g., PuTTY, to use the Serial Command Line of the c6021light, you need to terminate PuTTY to free up the serial interface. Otherwise, the upload from the PlatfromIO IDE will fail.
 
