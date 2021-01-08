@@ -94,6 +94,8 @@ Terminal will be reused by tasks, press any key to close it.
 
 To upload the software, there are again two options. The beginners' option is to use a USB-to-Serial converter capable of working with 3.3V. The more advanced option is to use an ST-Link V2 Clone Debugger. Either of these devices can be had for under 10 Euros from countless outlets. Uploading using the Debugger is faster and also allows you to inspect what the software does at runtime - thus it is the recommended option for anyone wanting to do more than just update the software of their c6021light. That said, even software development is possible using only the "Upload using Serial" option.
 
+*Note [Issue #7](https://github.com/deltaphi/c6021light/issues/7): On some versions of the c6021light PCB, the RX and TX lines on J52 are swapped. If your PCB is affected by this bug, use jumper cables to cross over RX and TX.*
+
 Note that the USB port on the BluePill board (the blue PCB that sits on top of the c6021light Circuit Board and houses the CPU) is *not useable*!
 
 ## Upload using Serial
