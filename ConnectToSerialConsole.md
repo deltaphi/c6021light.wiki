@@ -11,7 +11,7 @@ If you are an advanced user only looking for the serial parameters, these are:
 
 ## Prerequisites
 
-* A USB-to-Serial adapter capable of operationg at 3.3V or a populated on-board USB-to-Serial adapter.
+* A USB-to-Serial adapter capable of operating at 3.3V or a populated on-board USB-to-Serial adapter.
 * A serial terminal program installed on your computer.
 
 *Note [Issue #7](https://github.com/deltaphi/c6021light/issues/7): On some versions of the c6021light PCB, the RX and TX lines on J52 are swapped. If your PCB is affected by this bug, use jumper cables to cross over RX and TX.*
@@ -20,7 +20,7 @@ While any serial terminal program can be used, we will only cover two programs e
 
 If you have followed the instructions for [Build & Upload](Build-&-Upload.md), you will already have installed the PlatformIO IDE. In this case, we recommend to stick to using the PlatformIO IDE.
 
-If you have no serial terminal program installed, we recomment to install [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/) for its ease-of-use and feature-completeness. See the Website of PuTTY for instructions on how to download and install PuTTY on your machine.
+If you have no serial terminal program installed, we recommend to install [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/) for its ease-of-use and feature-completeness. See the Website of PuTTY for instructions on how to download and install PuTTY on your machine.
 
 Note that this guide focuses on Windows. Connecting to the serial console is possible just as well using Linux or Mac OS using serial terminal programs available on the respective platform.
 
