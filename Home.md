@@ -8,4 +8,5 @@ The documentation of c6021light is split into two parts:
 ## Development Instructions
 
 * [Build & Upload](Build-&-Upload) tells you how to install the PlatformIO development environment, how to check out the source code from Git, load it into your IDE and how to flash a new software version onto the c6021light board.
+* [Uploading and Debugging Remotely](Uploading-and-Debugging-Remotely) explains how to use a Banana Pi running OpenOCD as a remote upload and debugging host.
 * [Connect to Serial Console](ConnectToSerialConsole) contains instructions how to connect a computer to the c6021light serial command line interface to monitor operation of the c6021light or to change its configuration.
